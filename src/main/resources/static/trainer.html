@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Trainer Management System</title>
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<style>
+	
+	.premium-footer{
+
+	    background:rgba(0,0,0,0.75);
+	    backdrop-filter:blur(20px);
+
+	    border-top:3px solid #00e5ff;
+
+	    padding:50px 30px;
+
+	    color:white;
+
+	    border-radius:25px 25px 0 0;
+
+	    box-shadow:
+	    0 0 25px rgba(0,229,255,.4);
+
+	}
+
+	.brand-title{
+
+	    font-size:2rem;
+	    font-weight:700;
+
+	    color:#00e5ff;
+
+	    text-shadow:
+	    0 0 10px #00e5ff;
+	}
+
+	.footer-text{
+
+	    color:#f8f9fa;
+
+	    line-height:1.8;
+
+	    font-size:15px;
+	}
+
+	.footer-heading{
+
+	    color:#ffc107;
+
+	    margin-bottom:20px;
+
+	    font-weight:700;
+	}
+
+	.footer-links{
+
+	    list-style:none;
+	    padding:0;
+	}
+
+	.footer-links li{
+
+	    padding:8px 0;
+
+	    color:#ffffff;
+
+	    transition:.3s;
+	}
+
+	.footer-links li:hover{
+
+	    transform:translateX(10px);
+
+	    color:#00e5ff;
+	}
+
+	.social-box{
+
+	    display:flex;
+	    gap:15px;
+	    flex-wrap:wrap;
+	}
+
+	.social-box a{
+
+	    width:55px;
+	    height:55px;
+
+	    display:flex;
+	    justify-content:center;
+	    align-items:center;
+
+	    border-radius:50%;
+
+	    background:white;
+
+	    color:#111;
+
+	    font-size:24px;
+
+	    text-decoration:none;
+
+	    transition:.4s;
+	}
+
+	.social-box a:hover{
+
+	    transform:
+	    translateY(-8px)
+	    scale(1.15);
+
+	    background:#00e5ff;
+
+	    color:black;
+
+	    box-shadow:
+	    0 0 25px #00e5ff;
+	}
+
+	.footer-line{
+
+	    margin:30px 0;
+
+	    border-color:
+	    rgba(255,255,255,.2);
+	}
+
+	.footer-bottom{
+
+	    text-align:center;
+	}
+
+	.footer-bottom h5{
+
+	    color:#00e5ff;
+
+	    font-weight:700;
+	}
+
+	.footer-bottom p{
+
+	    color:#ddd;
+
+	    margin-top:10px;
+	}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1920")
+    no-repeat center center fixed;
+    background-size:cover;
+}
+
+.overlay{
+    min-height:100vh;
+    background:rgba(0,0,0,0.55);
+    padding:30px;
+}
+
+.title{
+    text-align:center;
+    color:white;
+    margin-bottom:30px;
+    font-size:40px;
+}
+
+.dashboard{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(12px);
+    border-radius:20px;
+    padding:20px;
+    color:white;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-8px) scale(1.02);
+}
+
+.card h3{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border:none;
+    border-radius:10px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    color:white;
+    cursor:pointer;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+.add-btn{
+    background:#28a745;
+}
+
+.update-btn{
+    background:#0d6efd;
+}
+
+.delete-btn{
+    background:#dc3545;
+}
+
+.search-btn{
+    background:#fd7e14;
+}
+
+.load-btn{
+    background:#6c757d;
+}
+
+table{
+    width:100%;
+    margin-top:30px;
+    border-collapse:collapse;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+}
+
+th{
+    background:#212529;
+    color:white;
+}
+
+th,td{
+    padding:12px;
+    text-align:center;
+    border:1px solid #ddd;
+}
+
+tr:nth-child(even){
+    background:#f2f2f2;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<h1 class="title">
+<i class="bi bi-mortarboard-fill"></i>
+Trainer Management Dashboard
+</h1>
+
+<div class="dashboard">
+
+<!-- ADD -->
+<div class="card">
+<h3><i class="bi bi-person-plus-fill"></i> Add Trainer</h3>
+
+<input type="text" id="name" placeholder="Trainer Name">
+<input type="text" id="designation" placeholder="Designation">
+<input type="number" id="salary" placeholder="Salary">
+<input type="text" id="city" placeholder="City">
+
+<button class="add-btn" onclick="addTrainer()">
+<i class="bi bi-plus-circle"></i> Add Trainer
+</button>
+</div>
+
+<!-- UPDATE -->
+<div class="card">
+<h3><i class="bi bi-pencil-square"></i> Update Trainer</h3>
+
+<input type="number" id="updateId" placeholder="Trainer ID">
+<input type="text" id="updateName" placeholder="Name">
+<input type="text" id="updateDesignation" placeholder="Designation">
+<input type="number" id="updateSalary" placeholder="Salary">
+<input type="text" id="updateCity" placeholder="City">
+
+<button class="update-btn" onclick="updateTrainer()">
+<i class="bi bi-arrow-repeat"></i> Update Trainer
+</button>
+</div>
+
+<!-- DELETE -->
+<div class="card">
+<h3><i class="bi bi-trash-fill"></i> Delete Trainer</h3>
+
+<input type="number" id="deleteId" placeholder="Trainer ID">
+
+<button class="delete-btn" onclick="deleteTrainer()">
+<i class="bi bi-trash"></i> Delete Trainer
+</button>
+</div>
+
+<!-- SEARCH -->
+<div class="card">
+<h3><i class="bi bi-search"></i> Search Trainer</h3>
+
+<input type="number" id="searchId" placeholder="Trainer ID">
+
+<button class="search-btn" onclick="searchTrainer()">
+<i class="bi bi-search"></i> Search Trainer
+</button>
+
+<button class="load-btn" onclick="getAllTrainers()">
+<i class="bi bi-list"></i> Load All Trainers
+</button>
+
+</div>
+
+</div>
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Designation</th>
+<th>Salary</th>
+<th>City</th>
+</tr>
+</thead>
+
+<tbody id="trainerTable"></tbody>
+
+</table>
+
+</div>
+
+<script>
+
+const API_URL="http://localhost:8080/api/trainer";
+
+function addTrainer(){
+
+let trainer={
+name:document.getElementById("name").value,
+designation:document.getElementById("designation").value,
+salary:document.getElementById("salary").value,
+city:document.getElementById("city").value
+};
+
+fetch(API_URL,{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify(trainer)
+})
+.then(res=>res.json())
+.then(data=>{
+alert("Trainer Added Successfully");
+getAllTrainers();
+});
+}
+
+function getAllTrainers(){
+
+fetch(API_URL)
+.then(res=>res.json())
+.then(data=>{
+
+let rows="";
+
+data.forEach(t=>{
+
+rows+=`
+<tr>
+<td>${t.id}</td>
+<td>${t.name}</td>
+<td>${t.designation}</td>
+<td>${t.salary}</td>
+<td>${t.city}</td>
+</tr>
+`;
+
+});
+
+document.getElementById("trainerTable").innerHTML=rows;
+
+});
+}
+
+function searchTrainer(){
+
+let id=document.getElementById("searchId").value;
+
+fetch(`${API_URL}/${id}`)
+.then(res=>res.json())
+.then(t=>{
+
+document.getElementById("trainerTable").innerHTML=`
+<tr>
+<td>${t.id}</td>
+<td>${t.name}</td>
+<td>${t.designation}</td>
+<td>${t.salary}</td>
+<td>${t.city}</td>
+</tr>
+`;
+
+});
+}
+
+function updateTrainer(){
+
+let id=document.getElementById("updateId").value;
+
+let trainer={
+name:document.getElementById("updateName").value,
+designation:document.getElementById("updateDesignation").value,
+salary:document.getElementById("updateSalary").value,
+city:document.getElementById("updateCity").value
+};
+
+fetch(`${API_URL}/${id}`,{
+method:"PUT",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify(trainer)
+})
+.then(res=>res.json())
+.then(data=>{
+alert("Trainer Updated Successfully");
+getAllTrainers();
+});
+
+}
+
+function deleteTrainer(){
+
+let id=document.getElementById("deleteId").value;
+
+fetch(`${API_URL}/${id}`,{
+method:"DELETE"
+})
+.then(response=>{
+
+if(response.ok){
+alert("Trainer Deleted Successfully");
+getAllTrainers();
+}else{
+alert("Delete Failed");
+}
+
+});
+
+}
+
+window.onload=getAllTrainers;
+
+</script>
+
+<footer class="premium-footer mt-5">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-lg-4">
+
+                <h2 class="brand-title">
+                    <i class="bi bi-mortarboard-fill"></i>
+                    Trainer Management
+                </h2>
+
+                <p class="footer-text">
+                    Modern Trainer Management Dashboard built using
+                    Spring Boot REST API, MySQL and JavaScript.
+                </p>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <h4 class="footer-heading">
+                    Quick Links
+                </h4>
+
+                <ul class="footer-links">
+                    <li><i class="bi bi-house-fill"></i> Dashboard</li>
+                    <li><i class="bi bi-person-plus-fill"></i> Add Trainer</li>
+                    <li><i class="bi bi-pencil-square"></i> Update Trainer</li>
+                    <li><i class="bi bi-trash-fill"></i> Delete Trainer</li>
+                </ul>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <h4 class="footer-heading">
+                    Connect With Me
+                </h4>
+
+                <div class="social-box">
+
+                    <a href="#">
+                        <i class="bi bi-github"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="bi bi-envelope-fill"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="bi bi-globe"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <hr class="footer-line">
+
+        <div class="footer-bottom">
+
+            <h5>
+                Developed By Prathamesh Raut
+            </h5>
+
+            <p>
+                © 2026 Trainer Management System |
+                All Rights Reserved
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+</body>
+</html>
